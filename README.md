@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # 🌿 EcoCalc — Carbon Footprint Calculator for India
 
 A **Spring Boot** web application that calculates your annual carbon footprint based on your lifestyle — transportation, home energy, food habits, and shopping. Built with **India-specific emission factors** from IPCC, BEE India, CEA, and MoEFCC.
@@ -159,3 +160,7 @@ This project is open source and available under the [MIT License](LICENSE).
 ---
 
 > Made with 💚 for a greener India
+=======
+# Carbon-Footprint-Calculator
+India-localized carbon footprint calculator built with Spring Boot. Track your transport, energy, food &amp; shopping habits across a 4-step wizard and get your CO₂ score, grade badge, and personalized eco-tips to reduce your impact.
+>>>>>>> f29befc0e3d7d2745b4addb9acaa80fb61c6507c
