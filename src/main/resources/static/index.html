@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <meta name="description" content="EcoCalc v2 — Calculate your carbon footprint with India-localized data. Discover your environmental impact and get personalized recommendations.">
+  <title>EcoCalc v2 — Carbon Footprint Calculator for India</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/style.css?v=2">
+</head>
+<body>
+
+<div class="app-container">
+
+  <!-- ========== Wizard Header / Progress ========== -->
+  <header class="wizard-header hidden" id="wizardHeader">
+    <div class="wizard-header-inner">
+      <div class="wizard-logo">
+        <span class="logo-icon">🌿</span> EcoCalc
+      </div>
+      <div class="progress-container">
+        <div class="progress-bar-track">
+          <div class="progress-bar-fill" id="progressBarFill" style="width: 0%"></div>
+        </div>
+        <span class="progress-label" id="progressLabel">Step 1 of 4</span>
+      </div>
+    </div>
+    <div class="progress-steps" id="progressDots">
+      <span class="progress-step-dot" data-step="1"></span>
+      <span class="progress-step-dot" data-step="2"></span>
+      <span class="progress-step-dot" data-step="3"></span>
+      <span class="progress-step-dot" data-step="4"></span>
+    </div>
+  </header>
+
+  <!-- ========== Wizard Steps ========== -->
+  <div class="wizard-steps" id="wizardSteps">
+
+    <!-- ===== STEP 0 — Welcome ===== -->
+    <section class="wizard-step active" id="step-0" data-step="0">
+      <div class="welcome-hero">
+        <div class="hero-blobs">
+          <div class="blob blob-1"></div>
+          <div class="blob blob-2"></div>
+          <div class="blob blob-3"></div>
+        </div>
+        <div class="hero-content">
+          <div class="hero-icon">
+            <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M50 10C50 10 20 25 20 50C20 67 33 82 50 85C50 85 50 60 50 10Z" fill="#2D6A4F" opacity="0.9">
+                <animateTransform attributeName="transform" type="rotate" values="-5 50 85;5 50 85;-5 50 85" dur="4s" repeatCount="indefinite"/>
+              </path>
+              <path d="M50 10C50 10 80 25 80 50C80 67 67 82 50 85C50 85 50 60 50 10Z" fill="#52B788" opacity="0.8">
+                <animateTransform attributeName="transform" type="rotate" values="5 50 85;-5 50 85;5 50 85" dur="4s" repeatCount="indefinite"/>
+              </path>
+              <line x1="50" y1="85" x2="50" y2="95" stroke="#2D6A4F" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="50" cy="50" r="4" fill="#FEFAE0" opacity="0.6">
+                <animate attributeName="r" values="3;5;3" dur="2s" repeatCount="indefinite"/>
+              </circle>
+            </svg>
+          </div>
+          <h1 class="hero-title">Measure Your Carbon Footprint</h1>
+          <p class="hero-subtitle">Discover your environmental impact with India-localized calculations. Get personalized insights to reduce emissions and save money.</p>
+          <div class="hero-cta">
+            <button class="btn btn-primary btn-large" id="startBtn" onclick="navigateTo(1)">
+              <span class="btn-icon">🌱</span> Start Calculating
+            </button>
+          </div>
+          <p class="hero-note">100% private · India localized · Takes 3 minutes</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== STEP 1 — Transport ===== -->
+    <section class="wizard-step" id="step-1" data-step="1">
+      <div class="step-header">
+        <span class="step-icon">🚗</span>
+        <h2>Transportation</h2>
+        <p class="step-subtitle">How do you get around? Select your modes of transport.</p>
+      </div>
+
+      <!-- Vehicle Toggle Cards -->
+      <p class="section-label">Select Your Vehicles</p>
+      <div class="vehicle-grid" id="vehicleGrid">
+        <div class="vehicle-card" data-vehicle="car" id="vehicleCardCar">
+          <span class="vehicle-icon">🚗</span>
+          <span class="vehicle-name">Car</span>
+          <span class="vehicle-check">✓</span>
+        </div>
+        <div class="vehicle-card" data-vehicle="bikeScooter" id="vehicleCardBikeScooter">
+          <span class="vehicle-icon">🏍️</span>
+          <span class="vehicle-name">Bike / Scooter</span>
+          <span class="vehicle-check">✓</span>
+        </div>
+        <div class="vehicle-card" data-vehicle="bus" id="vehicleCardBus">
+          <span class="vehicle-icon">🚌</span>
+          <span class="vehicle-name">Bus</span>
+          <span class="vehicle-check">✓</span>
+        </div>
+        <div class="vehicle-card" data-vehicle="metro" id="vehicleCardMetro">
+          <span class="vehicle-icon">🚇</span>
+          <span class="vehicle-name">Metro</span>
+          <span class="vehicle-check">✓</span>
+        </div>
+        <div class="vehicle-card" data-vehicle="flight" id="vehicleCardFlight">
+          <span class="vehicle-icon">✈️</span>
+          <span class="vehicle-name">Flight</span>
+          <span class="vehicle-check">✓</span>
+        </div>
+        <div class="vehicle-card" data-vehicle="bicycle" id="vehicleCardBicycle">
+          <span class="vehicle-icon">🚲</span>
+          <span class="vehicle-name">Bicycle</span>
+          <span class="vehicle-check">✓</span>
+        </div>
+      </div>
+
+      <!-- Car Inputs -->
+      <div class="vehicle-inputs" id="carInputs">
+        <div class="vehicle-inputs-title">🚗 Car Details</div>
+        <div class="input-group">
+          <label class="input-label">Fuel Type</label>
+          <select class="custom-select" id="carFuelType" data-key="carFuelType">
+            <option value="petrol" selected>Petrol</option>
+            <option value="diesel">Diesel</option>
+            <option value="cng">CNG</option>
+            <option value="electric">Electric</option>
+            <option value="hybrid">Hybrid</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <label class="input-label">Distance per Day <span class="value-display" id="carKmPerDayVal">0 km</span></label>
+          <input type="range" class="range-slider" id="carKmPerDay" data-key="carKmPerDay" min="0" max="200" value="0" data-unit=" km">
+        </div>
+        <div class="input-group">
+          <label class="input-label">Mileage <span class="value-display" id="carMileageVal">0 km/L</span></label>
+          <input type="range" class="range-slider" id="carMileage" data-key="carMileage" min="0" max="30" value="0" data-unit=" km/L">
+        </div>
+      </div>
+
+      <!-- Bike/Scooter Inputs -->
+      <div class="vehicle-inputs" id="bikeScooterInputs">
+        <div class="vehicle-inputs-title">🏍️ Bike / Scooter Details</div>
+        <div class="input-group">
+          <label class="input-label">Fuel Type</label>
+          <select class="custom-select" id="bikeScooterFuelType" data-key="bikeScooterFuelType">
+            <option value="petrol" selected>Petrol</option>
+            <option value="electric">Electric</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <label class="input-label">Distance per Day <span class="value-display" id="bikeScooterKmPerDayVal">0 km</span></label>
+          <input type="range" class="range-slider" id="bikeScooterKmPerDay" data-key="bikeScooterKmPerDay" min="0" max="100" value="0" data-unit=" km">
+        </div>
+        <div class="input-group">
+          <label class="input-label">Mileage <span class="value-display" id="bikeScooterMileageVal">0 km/L</span></label>
+          <input type="range" class="range-slider" id="bikeScooterMileage" data-key="bikeScooterMileage" min="0" max="60" value="0" data-unit=" km/L">
+        </div>
+      </div>
+
+      <!-- Bus Inputs -->
+      <div class="vehicle-inputs" id="busInputs">
+        <div class="vehicle-inputs-title">🚌 Bus Details</div>
+        <div class="input-row">
+          <div class="input-group">
+            <label class="input-label">Distance per Day <span class="value-display" id="busKmPerDayVal">0 km</span></label>
+            <input type="range" class="range-slider" id="busKmPerDay" data-key="busKmPerDay" min="0" max="50" value="0" data-unit=" km">
+          </div>
+          <div class="input-group">
+            <label class="input-label">Days per Week <span class="value-display" id="busDaysPerWeekVal">0</span></label>
+            <input type="range" class="range-slider" id="busDaysPerWeek" data-key="busDaysPerWeek" min="0" max="7" value="0" step="1">
+          </div>
+        </div>
+      </div>
+
+      <!-- Metro Inputs -->
+      <div class="vehicle-inputs" id="metroInputs">
+        <div class="vehicle-inputs-title">🚇 Metro Details</div>
+        <div class="input-row">
+          <div class="input-group">
+            <label class="input-label">Distance per Day <span class="value-display" id="metroKmPerDayVal">0 km</span></label>
+            <input type="range" class="range-slider" id="metroKmPerDay" data-key="metroKmPerDay" min="0" max="50" value="0" data-unit=" km">
+          </div>
+          <div class="input-group">
+            <label class="input-label">Days per Week <span class="value-display" id="metroDaysPerWeekVal">0</span></label>
+            <input type="range" class="range-slider" id="metroDaysPerWeek" data-key="metroDaysPerWeek" min="0" max="7" value="0" step="1">
+          </div>
+        </div>
+      </div>
+
+      <!-- Flight Inputs -->
+      <div class="vehicle-inputs" id="flightInputs">
+        <div class="vehicle-inputs-title">✈️ Flight Details</div>
+        <div class="input-row">
+          <div class="input-group">
+            <label class="input-label">Flights per Year <span class="value-display" id="flightsPerYearVal">0</span></label>
+            <input type="range" class="range-slider" id="flightsPerYear" data-key="flightsPerYear" min="0" max="20" value="0" step="1">
+          </div>
+          <div class="input-group">
+            <label class="input-label">Avg Distance <span class="value-display" id="avgFlightDistanceKmVal">500 km</span></label>
+            <input type="range" class="range-slider" id="avgFlightDistanceKm" data-key="avgFlightDistanceKm" min="500" max="5000" value="500" step="100" data-unit=" km">
+          </div>
+        </div>
+      </div>
+
+      <!-- Bicycle Inputs -->
+      <div class="vehicle-inputs" id="bicycleInputs">
+        <div class="vehicle-inputs-title">🚲 Bicycle Details</div>
+        <div class="input-group">
+          <label class="input-label">Distance per Day <span class="value-display" id="bicycleKmPerDayVal">0 km</span></label>
+          <input type="range" class="range-slider" id="bicycleKmPerDay" data-key="bicycleKmPerDay" min="0" max="30" value="0" data-unit=" km">
+        </div>
+      </div>
+
+      <!-- Common Transport Inputs -->
+      <p class="section-label">Additional Details</p>
+      <div class="input-row">
+        <div class="input-group">
+          <label class="input-label">Carpool Passengers <span class="value-display" id="carpoolPassengersVal">1</span></label>
+          <input type="range" class="range-slider" id="carpoolPassengers" data-key="carpoolPassengers" min="1" max="5" value="1" step="1">
+        </div>
+        <div class="input-group">
+          <label class="input-label">WFH Days / Week <span class="value-display" id="wfhDaysPerWeekVal">0</span></label>
+          <input type="range" class="range-slider" id="wfhDaysPerWeek" data-key="wfhDaysPerWeek" min="0" max="5" value="0" step="1">
+        </div>
+      </div>
+
+
+
+      <!-- Navigation -->
+      <div class="step-nav">
+        <div></div>
+        <div class="nav-right">
+          <button class="btn btn-primary" onclick="navigateTo(2)">Next <span class="btn-icon">→</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== STEP 2 — Energy ===== -->
+    <section class="wizard-step" id="step-2" data-step="2">
+      <div class="step-header">
+        <span class="step-icon">🏠</span>
+        <h2>Home Energy</h2>
+        <p class="step-subtitle">Tell us about your home appliances and energy usage.</p>
+      </div>
+
+      <!-- Appliance Cards -->
+      <p class="section-label">Your Appliances</p>
+      <div class="appliance-grid" id="applianceGrid">
+        <div class="appliance-card" data-appliance="ac" id="applianceCardAc">
+          <span class="appliance-icon">❄️</span>
+          <span class="appliance-name">AC</span>
+        </div>
+        <div class="appliance-card" data-appliance="fridge" id="applianceCardFridge">
+          <span class="appliance-icon">🧊</span>
+          <span class="appliance-name">Fridge</span>
+        </div>
+        <div class="appliance-card" data-appliance="washing" id="applianceCardWashing">
+          <span class="appliance-icon">👕</span>
+          <span class="appliance-name">Washing</span>
+        </div>
+        <div class="appliance-card" data-appliance="tv" id="applianceCardTv">
+          <span class="appliance-icon">📺</span>
+          <span class="appliance-name">TV</span>
+        </div>
+        <div class="appliance-card" data-appliance="laptop" id="applianceCardLaptop">
+          <span class="appliance-icon">💻</span>
+          <span class="appliance-name">Laptop</span>
+        </div>
+        <div class="appliance-card" data-appliance="lighting" id="applianceCardLighting">
+          <span class="appliance-icon">💡</span>
+          <span class="appliance-name">Lighting</span>
+        </div>
+        <div class="appliance-card" data-appliance="geyser" id="applianceCardGeyser">
+          <span class="appliance-icon">🔥</span>
+          <span class="appliance-name">Geyser</span>
+        </div>
+        <div class="appliance-card" data-appliance="cooking" id="applianceCardCooking">
+          <span class="appliance-icon">🍳</span>
+          <span class="appliance-name">Cooking</span>
+        </div>
+      </div>
+
+      <!-- AC Inputs -->
+      <div class="appliance-inputs" id="acInputs">
+        <div class="appliance-inputs-title">❄️ Air Conditioning</div>
+        <div class="input-group">
+          <label class="input-label">Hours per Day <span class="value-display" id="acHoursPerDayVal">0 hrs</span></label>
+          <input type="range" class="range-slider" id="acHoursPerDay" data-key="acHoursPerDay" min="0" max="24" value="0" step="0.5" data-unit=" hrs">
+        </div>
+        <div class="input-row">
+          <div class="input-group">
+            <label class="input-label">Star Rating</label>
+            <select class="custom-select" id="acStarRating" data-key="acStarRating">
+              <option value="1">1 Star</option>
+              <option value="2">2 Stars</option>
+              <option value="3" selected>3 Stars</option>
+              <option value="4">4 Stars</option>
+              <option value="5">5 Stars</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label class="input-label">Tonnage</label>
+            <select class="custom-select" id="acTonnage" data-key="acTonnage">
+              <option value="1">1.0 Ton</option>
+              <option value="1.5" selected>1.5 Ton</option>
+              <option value="2">2.0 Ton</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fridge Inputs -->
+      <div class="appliance-inputs" id="fridgeInputs">
+        <div class="appliance-inputs-title">🧊 Refrigerator</div>
+        <div class="input-row">
+          <div class="input-group">
+            <label class="input-label">Fridge Type</label>
+            <select class="custom-select" id="fridgeType" data-key="fridgeType">
+              <option value="single">Single Door</option>
+              <option value="none" selected>None</option>
+            <option value="double">Double Door</option>
+              <option value="side-by-side">Side-by-Side</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label class="input-label">Star Rating</label>
+            <select class="custom-select" id="fridgeStarRating" data-key="fridgeStarRating">
+              <option value="1">1 Star</option>
+              <option value="2">2 Stars</option>
+              <option value="3" selected>3 Stars</option>
+              <option value="4">4 Stars</option>
+              <option value="5">5 Stars</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Washing Inputs -->
+      <div class="appliance-inputs" id="washingInputs">
+        <div class="appliance-inputs-title">👕 Washing Machine</div>
+        <div class="input-group">
+          <label class="input-label">Loads per Week <span class="value-display" id="washingLoadsPerWeekVal">0</span></label>
+          <input type="range" class="range-slider" id="washingLoadsPerWeek" data-key="washingLoadsPerWeek" min="0" max="14" value="0" step="1">
+        </div>
+        <div class="toggle-group">
+          <span class="toggle-label-text">Use Hot Water</span>
+          <label class="toggle-switch">
+            <input type="checkbox" id="washingHotWater" data-key="washingHotWater">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <!-- TV Inputs -->
+      <div class="appliance-inputs" id="tvInputs">
+        <div class="appliance-inputs-title">📺 Television</div>
+        <div class="input-group">
+          <label class="input-label">Hours per Day <span class="value-display" id="tvHoursPerDayVal">0 hrs</span></label>
+          <input type="range" class="range-slider" id="tvHoursPerDay" data-key="tvHoursPerDay" min="0" max="16" value="0" step="0.5" data-unit=" hrs">
+        </div>
+      </div>
+
+      <!-- Laptop Inputs -->
+      <div class="appliance-inputs" id="laptopInputs">
+        <div class="appliance-inputs-title">💻 Laptop / Computer</div>
+        <div class="input-group">
+          <label class="input-label">Hours per Day <span class="value-display" id="laptopHoursPerDayVal">0 hrs</span></label>
+          <input type="range" class="range-slider" id="laptopHoursPerDay" data-key="laptopHoursPerDay" min="0" max="16" value="0" step="0.5" data-unit=" hrs">
+        </div>
+      </div>
+
+      <!-- Lighting Inputs -->
+      <div class="appliance-inputs" id="lightingInputs">
+        <div class="appliance-inputs-title">💡 Lighting</div>
+        <div class="input-group">
+          <label class="input-label">Type</label>
+          <select class="custom-select" id="lightingType" data-key="lightingType">
+            <option value="led" selected>LED</option>
+            <option value="cfl">CFL</option>
+            <option value="incandescent">Incandescent</option>
+            <option value="tube">Tube Light</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <label class="input-label">Hours per Day <span class="value-display" id="lightingHoursPerDayVal">0 hrs</span></label>
+          <input type="range" class="range-slider" id="lightingHoursPerDay" data-key="lightingHoursPerDay" min="0" max="18" value="0" step="0.5" data-unit=" hrs">
+        </div>
+      </div>
+
+      <!-- Geyser Inputs -->
+      <div class="appliance-inputs" id="geyserInputs">
+        <div class="appliance-inputs-title">🔥 Geyser / Water Heater</div>
+        <div class="input-group">
+          <label class="input-label">Hours per Day <span class="value-display" id="geyserHoursPerDayVal">0 hrs</span></label>
+          <input type="range" class="range-slider" id="geyserHoursPerDay" data-key="geyserHoursPerDay" min="0" max="4" value="0" step="0.5" data-unit=" hrs">
+        </div>
+        <div class="input-group">
+          <label class="input-label">Type</label>
+          <select class="custom-select" id="geyserType" data-key="geyserType">
+            <option value="electric" selected>Electric</option>
+            <option value="gas">Gas</option>
+            <option value="solar">Solar</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Cooking Inputs -->
+      <div class="appliance-inputs" id="cookingInputs">
+        <div class="appliance-inputs-title">🍳 Cooking</div>
+        <div class="input-group">
+          <label class="input-label">Cooking Type</label>
+          <select class="custom-select" id="cookingType" data-key="cookingType">
+            <option value="lpg" selected>LPG Gas</option>
+            <option value="electric">Electric / Induction</option>
+            <option value="biomass">Biomass / Wood</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <label class="input-label">Hours per Day <span class="value-display" id="cookingHoursPerDayVal">0 hrs</span></label>
+          <input type="range" class="range-slider" id="cookingHoursPerDay" data-key="cookingHoursPerDay" min="0" max="6" value="0" step="0.5" data-unit=" hrs">
+        </div>
+      </div>
+
+      <!-- Solar & Electricity -->
+      <p class="section-label">Electricity & Solar</p>
+      <div class="toggle-group">
+        <span class="toggle-label-text">☀️ Have Solar Panels?</span>
+        <label class="toggle-switch">
+          <input type="checkbox" id="hasSolarPanels" data-key="hasSolarPanels">
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+      <div class="input-group" id="solarCapacityGroup" style="display: none;">
+        <label class="input-label">Solar Capacity <span class="value-display" id="solarCapacityKwVal">0 kW</span></label>
+        <input type="range" class="range-slider" id="solarCapacityKw" data-key="solarCapacityKw" min="0" max="20" value="0" step="0.5" data-unit=" kW">
+      </div>
+      <div class="input-group">
+        <label class="input-label">Monthly Electricity Bill <span class="value-display" id="monthlyElectricityBillVal">₹0</span></label>
+        <input type="range" class="range-slider" id="monthlyElectricityBill" data-key="monthlyElectricityBill" min="0" max="20000" value="0" step="100" data-prefix="₹">
+      </div>
+
+
+
+      <!-- Navigation -->
+      <div class="step-nav">
+        <button class="btn btn-ghost" onclick="navigateTo(1)"><span class="btn-icon">←</span> Back</button>
+        <div class="nav-right">
+          <button class="btn btn-primary" onclick="navigateTo(3)">Next <span class="btn-icon">→</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== STEP 3 — Food & Diet ===== -->
+    <section class="wizard-step" id="step-3" data-step="3">
+      <div class="step-header">
+        <span class="step-icon">🍽️</span>
+        <h2>Food & Diet</h2>
+        <p class="step-subtitle">What does your typical diet look like?</p>
+      </div>
+
+      <!-- Diet Cards -->
+      <p class="section-label">Diet Type</p>
+      <div class="diet-grid" id="dietGrid">
+        <div class="diet-card" data-diet="vegan" id="dietCardVegan">
+          <span class="diet-icon">🌱</span>
+          <span class="diet-name">Vegan</span>
+          <span class="diet-desc">Plant-based only</span>
+        </div>
+        <div class="diet-card active" data-diet="vegetarian" id="dietCardVegetarian">
+          <span class="diet-icon">🥗</span>
+          <span class="diet-name">Vegetarian</span>
+          <span class="diet-desc">No meat, with dairy</span>
+        </div>
+        <div class="diet-card" data-diet="moderate" id="dietCardModerate">
+          <span class="diet-icon">🍗</span>
+          <span class="diet-name">Some Meat</span>
+          <span class="diet-desc">Balanced diet</span>
+        </div>
+        <div class="diet-card" data-diet="heavy" id="dietCardHeavy">
+          <span class="diet-icon">🥩</span>
+          <span class="diet-name">Meat Lover</span>
+          <span class="diet-desc">Frequent meat</span>
+        </div>
+      </div>
+
+      <!-- Meal Tracking -->
+      <p class="section-label">Meal Details</p>
+      <div class="input-row">
+        <div class="input-group">
+          <label class="input-label">Red Meat / Week <span class="value-display" id="redMeatMealsPerWeekVal">0</span></label>
+          <input type="range" class="range-slider" id="redMeatMealsPerWeek" data-key="redMeatMealsPerWeek" min="0" max="14" value="0" step="1">
+        </div>
+        <div class="input-group">
+          <label class="input-label">Chicken / Week <span class="value-display" id="chickenMealsPerWeekVal">0</span></label>
+          <input type="range" class="range-slider" id="chickenMealsPerWeek" data-key="chickenMealsPerWeek" min="0" max="14" value="0" step="1">
+        </div>
+      </div>
+      <div class="input-row">
+        <div class="input-group">
+          <label class="input-label">Fish / Week <span class="value-display" id="fishMealsPerWeekVal">0</span></label>
+          <input type="range" class="range-slider" id="fishMealsPerWeek" data-key="fishMealsPerWeek" min="0" max="14" value="0" step="1">
+        </div>
+        <div class="input-group">
+          <label class="input-label">Dairy Servings / Day <span class="value-display" id="dairyServingsPerDayVal">0</span></label>
+          <input type="range" class="range-slider" id="dairyServingsPerDay" data-key="dairyServingsPerDay" min="0" max="8" value="0" step="1">
+        </div>
+      </div>
+
+      <!-- Staple Toggle -->
+      <p class="section-label">Primary Staple</p>
+      <div class="staple-toggle" id="stapleToggle">
+        <div class="staple-option" data-staple="rice" id="stapleRice">
+          <span class="staple-icon">🍚</span>
+          <span class="staple-name">Rice</span>
+        </div>
+        <div class="staple-option active" data-staple="roti" id="stapleRoti">
+          <span class="staple-icon">🫓</span>
+          <span class="staple-name">Roti / Chapati</span>
+        </div>
+      </div>
+
+      <!-- Other Food Inputs -->
+      <div class="input-group">
+        <label class="input-label">Fast Food Orders / Week <span class="value-display" id="fastFoodOrdersPerWeekVal">0</span></label>
+        <input type="range" class="range-slider" id="fastFoodOrdersPerWeek" data-key="fastFoodOrdersPerWeek" min="0" max="14" value="0" step="1">
+      </div>
+      <div class="input-group">
+        <label class="input-label">Food Waste <span class="value-display" id="foodWasteVal">0%</span></label>
+        <input type="range" class="range-slider" id="foodWaste" data-key="foodWaste" min="0" max="100" value="0" step="5" data-unit="%">
+      </div>
+      <div class="input-group">
+        <label class="input-label">Home Cooked Meals <span class="value-display" id="homeCookedPercentVal">100%</span></label>
+        <input type="range" class="range-slider" id="homeCookedPercent" data-key="homeCookedPercent" min="0" max="100" value="100" step="5" data-unit="%">
+      </div>
+
+      <div class="toggle-group">
+        <span class="toggle-label-text">🌾 Buy Local Produce</span>
+        <label class="toggle-switch">
+          <input type="checkbox" id="buyLocal" data-key="buyLocal">
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+      <div class="toggle-group">
+        <span class="toggle-label-text">🍶 Use Bottled Water</span>
+        <label class="toggle-switch">
+          <input type="checkbox" id="bottledWater" data-key="bottledWater">
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+
+
+
+      <!-- Navigation -->
+      <div class="step-nav">
+        <button class="btn btn-ghost" onclick="navigateTo(2)"><span class="btn-icon">←</span> Back</button>
+        <div class="nav-right">
+          <button class="btn btn-primary" onclick="navigateTo(4)">Next <span class="btn-icon">→</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== STEP 4 — Shopping ===== -->
+    <section class="wizard-step" id="step-4" data-step="4">
+      <div class="step-header">
+        <span class="step-icon">🛍️</span>
+        <h2>Shopping & Lifestyle</h2>
+        <p class="step-subtitle">Your consumption habits and waste footprint.</p>
+      </div>
+
+      <!-- Spend Sliders -->
+      <p class="section-label">Monthly Spending</p>
+      <div class="input-group">
+        <label class="input-label">Clothing ₹/month <span class="value-display" id="clothingSpendVal">₹0</span></label>
+        <input type="range" class="range-slider" id="clothingSpend" data-key="clothingSpend" min="0" max="10000" value="0" step="500" data-prefix="₹">
+      </div>
+      <div class="input-group">
+        <label class="input-label">Electronics ₹/month <span class="value-display" id="electronicsSpendVal">₹0</span></label>
+        <input type="range" class="range-slider" id="electronicsSpend" data-key="electronicsSpend" min="0" max="10000" value="0" step="500" data-prefix="₹">
+      </div>
+      <div class="input-group">
+        <label class="input-label">General Goods ₹/month <span class="value-display" id="generalGoodsSpendVal">₹0</span></label>
+        <input type="range" class="range-slider" id="generalGoodsSpend" data-key="generalGoodsSpend" min="0" max="15000" value="0" step="500" data-prefix="₹">
+      </div>
+
+      <!-- Toggles -->
+      <p class="section-label">Shopping Habits</p>
+      <div class="toggle-group">
+        <span class="toggle-label-text">👗 Fast Fashion Buyer</span>
+        <label class="toggle-switch">
+          <input type="checkbox" id="fastFashion" data-key="fastFashion">
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+      <div class="toggle-group">
+        <span class="toggle-label-text">♻️ Buy Refurbished Electronics</span>
+        <label class="toggle-switch">
+          <input type="checkbox" id="buyRefurbished" data-key="buyRefurbished">
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+
+      <!-- Plastic -->
+      <p class="section-label">Plastic & Waste</p>
+      <div class="input-row">
+        <div class="input-group">
+          <label class="input-label">Plastic Bags / Week <span class="value-display" id="plasticBagsPerWeekVal">0</span></label>
+          <input type="range" class="range-slider" id="plasticBagsPerWeek" data-key="plasticBagsPerWeek" min="0" max="20" value="0" step="1">
+        </div>
+        <div class="input-group">
+          <label class="input-label">Plastic Bottles / Week <span class="value-display" id="plasticBottlesPerWeekVal">0</span></label>
+          <input type="range" class="range-slider" id="plasticBottlesPerWeek" data-key="plasticBottlesPerWeek" min="0" max="20" value="0" step="1">
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label class="input-label">Recycling Habit</label>
+        <select class="custom-select" id="recyclingHabit" data-key="recyclingHabit">
+          <option value="never" selected>Never</option>
+          <option value="sometimes">Sometimes</option>
+          <option value="always">Always</option>
+        </select>
+      </div>
+
+      <div class="input-group">
+        <label class="input-label">Online Orders / Month <span class="value-display" id="onlineOrdersPerMonthVal">0</span></label>
+        <input type="range" class="range-slider" id="onlineOrdersPerMonth" data-key="onlineOrdersPerMonth" min="0" max="30" value="0" step="1">
+      </div>
+
+      <div class="toggle-group">
+        <span class="toggle-label-text">🛒 Carry Own Bag</span>
+        <label class="toggle-switch">
+          <input type="checkbox" id="carryOwnBag" data-key="carryOwnBag">
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+
+
+
+      <!-- Navigation -->
+      <div class="step-nav">
+        <button class="btn btn-ghost" onclick="navigateTo(3)"><span class="btn-icon">←</span> Back</button>
+        <div class="nav-right">
+          <button class="btn btn-primary btn-large" onclick="navigateTo(5)">🌿 See My Results</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== STEP 5 — Results Dashboard ===== -->
+    <section class="wizard-step" id="step-5" data-step="5">
+      <div class="step-header">
+        <span class="step-icon">📊</span>
+        <h2>Your Carbon Footprint</h2>
+        <p class="step-subtitle">Here's a detailed breakdown of your environmental impact.</p>
+      </div>
+
+      <!-- Total + Grade -->
+      <div class="results-hero">
+        <div class="results-total">
+          <div class="results-total-label">Annual Carbon Footprint</div>
+          <div class="results-total-number" id="totalCo2">0</div>
+          <div class="results-total-unit">kg CO₂ per year</div>
+        </div>
+        <div class="grade-badge grade-c" id="gradeBadge">C+</div>
+        <div class="results-meta">
+          <div class="results-meta-item">
+            <div class="results-meta-value" id="treesNeeded">0</div>
+            <div class="results-meta-label">🌳 Trees Needed</div>
+          </div>
+          <div class="results-meta-item">
+            <div class="results-meta-value" id="offsetCost">₹0</div>
+            <div class="results-meta-label">💰 Offset Cost/Month</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Donut Chart -->
+      <div class="chart-section">
+        <h3 class="text-center mb-lg">Emissions Breakdown</h3>
+        <div class="chart-container">
+          <div class="chart-canvas-wrap">
+            <canvas id="donutChart" width="260" height="260"></canvas>
+          </div>
+          <div class="chart-legend" id="chartLegend"></div>
+        </div>
+      </div>
+
+      <!-- Breakdown Cards -->
+      <div class="breakdown-grid" id="breakdownCards"></div>
+
+      <!-- Score Rings -->
+      <div class="chart-section">
+        <h3 class="text-center mb-lg">Category Scores</h3>
+        <div class="score-rings-row" id="scoreRings">
+          <div id="ringTransport"></div>
+          <div id="ringEnergy"></div>
+          <div id="ringFood"></div>
+          <div id="ringShopping"></div>
+        </div>
+      </div>
+
+      <!-- Comparison Bars -->
+      <div class="comparison-section">
+        <h3>How You Compare</h3>
+        <div id="comparisonBars"></div>
+      </div>
+
+      <!-- Badges -->
+      <div class="badges-section">
+        <h3>🏆 Achievements</h3>
+        <div class="badges-grid" id="badgesGrid"></div>
+      </div>
+
+      <!-- AI Recommendations -->
+      <div class="suggestions-section">
+        <h3>🤖 Personalized Recommendations</h3>
+        <div class="suggestions-grid" id="suggestionsGrid"></div>
+      </div>
+
+      <!-- Actions -->
+      <div class="results-actions">
+        <button class="btn btn-primary btn-large" onclick="navigateTo(1)">🔄 Recalculate</button>
+        <button class="btn btn-secondary btn-large" onclick="shareResults()">📤 Share Results</button>
+      </div>
+    </section>
+
+  </div><!-- /wizard-steps -->
+
+</div><!-- /app-container -->
+
+<!-- Loading Overlay -->
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="loading-spinner">
+    <div class="spinner"></div>
+    <span class="loading-text">Calculating your footprint...</span>
+  </div>
+</div>
+
+<!-- Scripts -->
+<script src="js/charts.js?v=2"></script>
+<script src="js/app.js?v=2"></script>
+
+</body>
+</html>

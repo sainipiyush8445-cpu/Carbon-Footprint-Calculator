@@ -1,0 +1,35 @@
+# Compiled output
+target/
+
+# Maven binary (bundled, not needed in repo)
+.mvn/apache-maven-3.9.6/
+
+# Java
+*.class
+*.jar
+*.war
+*.ear
+
+# IDE files
+.idea/
+*.iml
+.eclipse/
+.settings/
+.classpath
+.project
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Environment / secrets
+.env
+application-local.properties
